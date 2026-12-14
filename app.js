@@ -81,10 +81,10 @@ const rewrittenText = document.querySelector("#rewritten-text");
 const selectedTone = document.querySelector("#selected-tone");
 const toneMascot = document.querySelector("#demo-owl");
 const toneMascots = {
-  professional: "/assets/owl-neutral.png",
-  friendly: "/assets/owl-love.png",
-  casual: "/assets/owl-excited.png",
-  polite: "/assets/owl-thinking.png",
+  professional: "/assets/sheet-owl-calm.png",
+  friendly: "/assets/sheet-owl-wink.png",
+  casual: "/assets/sheet-owl-mug.png",
+  polite: "/assets/sheet-owl-greeting.png",
 };
 
 toneButtons.forEach((button) => {
@@ -826,136 +826,48 @@ const fgfWord = document.querySelector("#fgf-word");
 const fgfFilter = document.querySelector("#fgf-mist");
 
 if (fgfRoot && fgfArt && fgfImg) {
-  const markReady = () => {
-    fgfArt.dataset.ready = "true";
-  };
-  if (fgfImg.complete && fgfImg.naturalWidth > 0) markReady();
-  else fgfImg.addEventListener("load", markReady, { once: true });
-
-  const eyeEls = [...fgfArt.querySelectorAll(".fgf-eye")];
-  const pupils = eyeEls.map((el) => el.querySelector(".fgf-pupil"));
-  const eyeCoords = [
-    { x: 0.3725, y: 0.3425, r: 0.0775 },
-    { x: 0.611, y: 0.344, r: 0.076 },
-  ];
-  const look = eyeCoords.map(() => ({ x: 0, y: 0.08 }));
-  const pointer = { x: 0, y: 0, at: -1e9 };
-  let wander = { x: 0, y: 0, until: 0 };
-  let blinkStart = performance.now() + 1400 + Math.random() * 2200;
-  let onScreen = false;
-  let gazeFrame = 0;
-  let lastTime = performance.now();
-
-  const easeStep = (t) => t * t * (3 - 2 * t);
-  const blinkAt = (t) => {
-    if (t <= 0 || t >= 270) return 0;
-    if (t < 80) return easeStep(t / 80);
-    if (t < 120) return 1;
-    return 1 - easeStep((t - 120) / 150);
-  };
-
-  const gazeFor = (dx, dy, d) => {
-    const dist = Math.hypot(dx, dy);
-    if (dist < 0.001 || d <= 0) return { x: 0, y: 0 };
-    const m = 1 - Math.exp(-dist / (1.4 * d));
-    return { x: (dx / dist) * m, y: (dy / dist) * m };
-  };
-
-  const runGaze = (now) => {
-    gazeFrame = 0;
-    if (!onScreen || document.hidden || motionPreference.matches) return;
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-
-    const box = fgfArt.getBoundingClientRect();
-    const idle = now - pointer.at > 2600;
-    if (idle && now > wander.until) {
-      wander = {
-        x: (Math.random() - 0.5) * box.width * 0.85,
-        y: (Math.random() - 0.35) * box.height * 0.45,
-        until: now + 1300 + Math.random() * 2200,
-      };
-    }
-
-    if (now - blinkStart > 270) blinkStart = now + 2400 + Math.random() * 3800;
-    const blink = blinkAt(now - blinkStart);
-    const k = 1 - Math.exp(-dt / 0.11);
-
-    eyeCoords.forEach((eye, index) => {
-      const el = eyeEls[index];
-      const pupil = pupils[index];
-      if (!el || !pupil) return;
-      const cx = box.left + eye.x * box.width;
-      const cy = box.top + eye.y * box.height;
-      const want = gazeFor(
-        (idle ? cx + wander.x : pointer.x) - cx,
-        (idle ? cy + wander.y : pointer.y) - cy,
-        eye.r * 2 * box.width,
-      );
-      const state = look[index];
-      state.x += (want.x - state.x) * k;
-      state.y += (want.y - state.y) * k;
-
-      const full = (0.86 * 50) / 0.47;
-      const reach = Math.hypot(state.x, state.y);
-      const scale = reach < 0.0001 ? 0 : (full * Math.sin(Math.min(1, reach) * ((52 * Math.PI) / 180))) / reach;
-      const px = state.x * scale;
-      const py = state.y * scale * (state.y < 0 ? 0.65 : 1);
-      const angle = Math.atan2(py, px);
-      const turned = Math.min(1, Math.hypot(px, py) / full);
-      const squash = Math.sqrt(Math.max(0.45, 1 - turned * turned));
-      pupil.style.transform = `translate(${px.toFixed(2)}%, ${py.toFixed(2)}%) rotate(${angle.toFixed(3)}rad) scaleX(${squash.toFixed(3)})`;
-
-      const lidOpen = 22 - Math.min(1, Math.max(-1, state.y)) * (state.y > 0 ? 10 : 2);
-      const lidPct = lidOpen + (106 - lidOpen) * blink;
-      el.style.setProperty("--fgf-lid", `${lidPct.toFixed(1)}%`);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pupils = [...fgfArt.querySelectorAll(".fgf-pupil")];
+  const clamp = (value) => Math.max(-1, Math.min(1, value));
+  const lookAt = (clientX, clientY) => {
+    if (reduceMotion.matches) return;
+    pupils.forEach((pupil) => {
+      const eye = pupil.closest(".fgf-eye")?.getBoundingClientRect();
+      if (!eye) return;
+      const x = clamp((clientX - (eye.left + eye.width / 2)) / (eye.width * 1.6));
+      const y = clamp((clientY - (eye.top + eye.height / 2)) / (eye.height * 1.6));
+      pupil.style.setProperty("--gaze-x", `${(x * 18).toFixed(1)}%`);
+      pupil.style.setProperty("--gaze-y", `${(y * 18).toFixed(1)}%`);
     });
-
-    gazeFrame = window.requestAnimationFrame(runGaze);
   };
-
-  const wakeGaze = () => {
-    if (onScreen && !document.hidden && !motionPreference.matches && !gazeFrame) {
-      lastTime = performance.now();
-      gazeFrame = window.requestAnimationFrame(runGaze);
-    }
-  };
-
-  const onMove = (event) => {
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
-    pointer.at = performance.now();
-    const rect = fgfRoot.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      onScreen = true;
-      wakeGaze();
-    }
-  };
-
-  const checkFooterVisible = () => {
-    const rect = fgfRoot.getBoundingClientRect();
-    onScreen = rect.top < window.innerHeight && rect.bottom > 0;
-    wakeGaze();
-  };
-
-  if ("IntersectionObserver" in window) {
-    const fgfObserver = new IntersectionObserver((entries) => {
-      onScreen = Boolean(entries[0]?.isIntersecting);
-      wakeGaze();
+  const resetGaze = () => {
+    pupils.forEach((pupil) => {
+      pupil.style.setProperty("--gaze-x", "0%");
+      pupil.style.setProperty("--gaze-y", "0%");
     });
-    fgfObserver.observe(fgfRoot);
-  } else {
-    onScreen = true;
-    wakeGaze();
-  }
-
-  window.addEventListener("scroll", checkFooterVisible, { passive: true });
-  window.addEventListener("pointermove", onMove, { passive: true });
-  window.addEventListener("pointerdown", onMove, { passive: true });
-  document.addEventListener("visibilitychange", wakeGaze);
-  checkFooterVisible();
+  };
+  const moveOwl = (event) => {
+    if (event.pointerType !== "mouse" || reduceMotion.matches) return;
+    const rect = fgfRoot.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+    lookAt(event.clientX, event.clientY);
+  };
+  let reactionTimer = 0;
+  const react = () => {
+    window.clearTimeout(reactionTimer);
+    fgfArt.dataset.reacting = "true";
+    reactionTimer = window.setTimeout(() => delete fgfArt.dataset.reacting, 760);
+  };
+  fgfRoot.addEventListener("pointermove", moveOwl, { passive: true });
+  fgfRoot.addEventListener("pointerleave", resetGaze, { passive: true });
+  fgfArt.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse") lookAt(event.clientX, event.clientY);
+  }, { passive: true });
+  fgfArt.addEventListener("click", react);
+  reduceMotion.addEventListener("change", () => {
+    if (reduceMotion.matches) resetGaze();
+  });
 }
-
 if (fgfLogo && fgfWord && fgfFilter) {
   const push = fgfFilter.querySelector("feDisplacementMap");
   const blur = fgfFilter.querySelector("feGaussianBlur");
@@ -1114,6 +1026,21 @@ if (dealSection && dealSticky && dealCards.length) {
     W = dealSticky.clientWidth;
     H = dealSticky.clientHeight;
     const phone = W < 640;
+    if (phone) {
+      overflow = 0;
+      size = { w: 0, h: 0 };
+      dealSection.style.height = "auto";
+      dealSticky.style.perspective = "none";
+      dealCards.forEach((el) => {
+        el.style.removeProperty("width");
+        el.style.removeProperty("height");
+        el.style.removeProperty("margin");
+        el.style.removeProperty("transform");
+        el.style.removeProperty("visibility");
+        el.style.removeProperty("--fill");
+      });
+      return;
+    }
     const cols = phone ? 1 : W < 1024 ? 2 : 4;
     const rows = Math.ceil(n / cols);
     const aspect = phone ? 0.68 : cols === 2 ? 0.72 : 1.02;
@@ -1155,6 +1082,10 @@ if (dealSection && dealSticky && dealCards.length) {
   };
 
   const frameDeal = (now) => {
+    if (W < 640) {
+      running = false;
+      return;
+    }
     const dt = Math.min(0.05, (now - then) / 1000);
     then = now;
     const reduced = motionPreference.matches;
@@ -1222,6 +1153,17 @@ if (dealSection && dealSticky && dealCards.length) {
       wakeDeal();
     }, { rootMargin: "120px" });
     dealObserver.observe(dealSection);
+    const mobileCardObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-mobile-visible");
+          mobileCardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    dealCards.forEach((card) => mobileCardObserver.observe(card));
+  } else {
+    dealCards.forEach((card) => card.classList.add("is-mobile-visible"));
   }
 
   window.addEventListener("scroll", wakeDeal, { passive: true });
