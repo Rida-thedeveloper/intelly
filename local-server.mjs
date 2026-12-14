@@ -45,6 +45,9 @@ const publicFiles = new Set([
   "/assets/sheet-owl-calm.png",
   "/assets/sheet-owl-hearts.png",
   "/assets/sheet-owl-footer-thinker.png",
+  "/assets/keyboard-colorways.png",
+  "/assets/keyboard-midnight.png",
+  "/assets/keyboard-pearl.png",
   "/assets/favicon.svg",
 ]);
 

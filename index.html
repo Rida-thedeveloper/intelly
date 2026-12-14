@@ -12,10 +12,10 @@
     <meta name="site-kind" content="tech" />
     <title>Intelly — Say. It. Better.</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" href="/assets/owl-whatsapp.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/owl-whatsapp.png?v=original" fetchpriority="high" />
     <link rel="preload" as="image" href="/assets/sheet-owl-celebrate.png" fetchpriority="high" />
-    <link rel="stylesheet" href="/styles.css?v=47" />
-    <script src="/app.js?v=29" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=60" />
+    <script src="/app.js?v=36" defer></script>
   </head>
   <body>
     <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
@@ -42,6 +42,7 @@
         <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
           <a href="#features">Features</a>
           <a href="#how-it-works">How it works</a>
+          <a href="#keyboard-styles">Keyboard styles</a>
           <a href="#faq">FAQ</a>
           <a class="button button-small" href="#waitlist">Join the waitlist</a>
         </nav>
@@ -130,7 +131,7 @@
                       <div class="key-row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div>
                       <div class="key-row inset"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div>
                       <div class="key-row"><span class="key-wide">⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="key-wide">⌫</span></div>
-                      <div class="key-row bottom-keys"><span>123</span><span>☺</span><span class="space-key">English (US)</span><span>↵</span></div>
+                      <div class="key-row bottom-keys"><span>123</span><span>☺</span><span class="space-key">English (US)</span><span class="mic-key" aria-label="Microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span><span class="key-enter">↵</span></div>
                     </div>
                     <div class="home-indicator"></div>
                   </div>
@@ -148,7 +149,7 @@
               <button type="button" class="scene-toggle" id="scene-toggle" aria-label="Pause app preview" aria-pressed="false"><span aria-hidden="true">Ⅱ</span><span class="scene-toggle-label">Pause</span></button>
             </div>
             <div class="hero-mascot" data-parallax="-36">
-              <img id="hero-owl" src="/assets/owl-whatsapp.png" width="168" height="180" alt="Intelly’s WhatsApp-green owl mascot" fetchpriority="high" />
+              <img id="hero-owl" src="/assets/owl-whatsapp.png?v=original" width="255" height="226" alt="Intelly’s WhatsApp-green owl mascot" fetchpriority="high" decoding="async" />
             </div>
             <div class="stage-note" id="stage-note" data-parallax="-18">
               <span class="stage-note-icon" id="stage-note-icon" aria-hidden="true">
@@ -320,15 +321,53 @@
             <div class="how-phone phone" data-parallax="22">
               <div class="phone-hardware">
                 <div class="phone-status"><span>9:41</span><span class="status-icons" aria-hidden="true">● ▰</span></div>
-                <div class="how-phone-screen"><div class="how-phone-head">Write a message<span>•••</span></div><p class="how-draft">Could you share the notes from today’s meeting?</p><div class="how-tool-row"><span>✦ Rewrite</span><span>◉ Tone</span><span>文 Translate</span></div><div class="how-keyboard"><div class="key-row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div class="key-row inset"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div class="key-row"><span class="key-wide">⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="key-wide">⌫</span></div></div><div class="home-indicator"></div></div>
+                <div class="how-phone-screen"><div class="how-phone-head">Write a message<span>•••</span></div><p class="how-draft">Could you share the notes from today’s meeting?</p><div class="how-tool-row"><span>✦ Rewrite</span><span>◉ Tone</span><span>文 Translate</span></div><div class="how-keyboard"><div class="key-row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div class="key-row inset"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div class="key-row"><span class="key-wide">⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="key-wide">⌫</span></div><div class="key-row bottom-keys"><span>123</span><span>☺</span><span class="space-key">English (US)</span><span class="mic-key" aria-label="Microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span><span class="key-enter">↵</span></div></div><div class="home-indicator"></div></div>
               </div>
             </div>
-            <div class="how-owl" data-parallax="-32"><img src="/assets/sheet-owl-banner.png" width="376" height="330" loading="lazy" alt="Intelly’s owl holding a welcome sign" /></div>
+            <div class="how-owl" data-parallax="-24"><img src="/assets/sheet-owl-banner.png?v=original" width="385" height="300" loading="lazy" decoding="async" alt="Intelly’s owl holding a welcome sign" /></div>
             <div class="how-caption" data-parallax="-16"><span class="caption-stars" aria-hidden="true">✦</span><span>Right at home<br />in your keyboard.</span></div>
           </div>
         </div>
       </section>
 
+      <section class="keyboard-themes-section section-pad" id="keyboard-styles" aria-labelledby="keyboard-styles-title">
+        <div class="wrap">
+          <div class="keyboard-themes-heading" data-reveal>
+            <div class="section-kicker"><span>05</span><span>Made to feel like yours</span></div>
+            <div class="keyboard-themes-heading-row">
+              <h2 id="keyboard-styles-title">A little colour.<br />A lot of you.</h2>
+              <p>Explore Intelly’s keyboard looks: soft colour, rich purple, and a clean pearl finish.</p>
+            </div>
+          </div>
+          <div class="keyboard-playground" data-reveal data-keyboard-theme="lavender">
+            <div class="keyboard-playground-copy">
+              <span class="keyboard-playground-eyebrow">TRY A THEME</span>
+              <h3>One keyboard.<br />Your colour.</h3>
+              <p>Pick a finish and see Intelly’s keyboard change instantly.</p>
+              <div class="keyboard-theme-picker" role="group" aria-label="Choose a keyboard colour">
+                <button type="button" class="keyboard-theme-option is-selected" data-kb-theme="lavender" aria-pressed="true"><span></span>Lavender</button>
+                <button type="button" class="keyboard-theme-option" data-kb-theme="ocean" aria-pressed="false"><span></span>Ocean</button>
+                <button type="button" class="keyboard-theme-option" data-kb-theme="mint" aria-pressed="false"><span></span>Mint</button>
+                <button type="button" class="keyboard-theme-option" data-kb-theme="midnight" aria-pressed="false"><span></span>Midnight</button>
+                <button type="button" class="keyboard-theme-option" data-kb-theme="classic" aria-pressed="false"><span></span>Classic</button>
+              </div>
+              <p class="keyboard-theme-status" aria-live="polite">Lavender theme selected</p>
+            </div>
+            <div class="live-keyboard-wrap">
+              <div class="live-keyboard" role="img" aria-label="Preview of the Intelly keyboard in the selected colour">
+                <div class="live-keyboard-toolbar"><span><b aria-hidden="true">✦</b> Write better with Intelly...</span><span class="live-keyboard-tools" aria-hidden="true"><i>✧</i><i>☷</i><i>⚙</i></span></div>
+                <div class="live-keyboard-keys" aria-hidden="true">
+                  <div class="live-key-row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div>
+                  <div class="live-key-row live-key-row-inset"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div>
+                  <div class="live-key-row"><span class="live-key-action">⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="live-key-action">⌫</span></div>
+                  <div class="live-key-row live-key-bottom"><span class="live-key-action">123</span><span>☻</span><span class="live-key-space">intelly.</span><span>♩</span><span class="live-key-enter">↵</span></div>
+                </div>
+              </div>
+              <span class="live-keyboard-caption">A familiar layout, styled your way.</span>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="cmp-section section-pad" id="comparison" aria-labelledby="cmp-title">
         <div class="wrap">
           <div class="cmp-heading" data-reveal>
@@ -340,7 +379,7 @@
             <div class="cmp-inner">
               <div class="cmp-grid">
                 <div class="cmp-other">
-                  <p class="cmp-col-title">Grammarly</p>
+                  <p class="cmp-col-title cmp-brand-title"><img class="grammarly-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAMkSURBVHhe7ZpBbuMwDADZ3Y94gfzDbk/+Ru897AsSOC/oofd+I6fG/oeB+iNFeuiydRhKFGVJzgYcwCigOpY8oiRKyd3pdDqB4eQXLTDOMUECJkjABAmYIAETJGCCBEyQgAkSMEECJkjABAmYIAETJGCCBEyQgAkSuLuWE8VhGgEAoDseLsoAAOpqc/Z3d99+/y8nqwsaphG64+FMRijb5ktSTlmrCeqOB9j3P9GylG3TZhFVXNAwjfDw+kKLk7BtWmj+bL6HYQqKCkodNS5SRlMxQQ+vL1HzTCypJBURpJVDVyxkmEbVc1JIyi4oVE5dbWB3315I4dAM1aWSsgoKeRGNGAqmB1IHvD0+RT0fcgoKkbO0d5GQumIlZRP0e/eXFp3hk4MR0b+fR4brfggYynW1gbfHJ1oskkWQ1KMuOSFZdV195Tn081KHQGQUZRHkaywnJ0QMZf4cqUOQmChKvpufbzYpXM93x4M4PDj2/c/nQuRARJoAOQT5GkDDW/NyHEPGbQtSTBA3tHzRlgttnUkFaSrXzjmp0A6zpIJ80OjRNHJNkgpyvTSde8Bz77WRdJl3rUZ0eV06ueK5j4RrGHPzoYtVIohmyBrmezfpcuFqJ0dSQSXwvXgOigiiPRYyPDg0QwOYehGN5CKCUoFzl+vKQRFBtCc1PTgHcxjuykURQZBQkgv6PF/SqhnixQTRBmvmkhA0z6MyfRQTxEWQpqE+8BvWOa5NMHevj2KCgImimAMsCrey0XqWUFTQvr/MbDHpi4GTMwhHKPR+iaKCgOnd+t82RBP6+BnuZX3LvaYOJOlezHfUOofreQT3TzTSgGwzOFx7QeSje6ZFIqsIAkHSnGEanULmSHJC66OsJghmK1lMw5Eh4GQAh2QMqwpCYnp3UHwTEjO0kKsQhGBEuX7jM0wj9O+67cXSVOKqBHHU1SZYBiUmMilXLyiWpZGDFM+DcoMTcgo5cGuCtk2bVA7ciqBt08JH97x4vuH4b+cgKatORVJBUsIWC0rAg67cUuYkFXSL3MQclBMTJGCCBEyQgAkSMEECJkjABAmYIAETJPAJFfcJpTOEY/wAAAAASUVORK5CYII=" width="40" height="40" alt="" aria-hidden="true" /><span>Grammarly</span></p>
                   <div class="cmp-sep" aria-hidden="true"></div>
                   <ul class="cmp-list" data-reveal-stagger>
                     <li><span class="cmp-icon cmp-icon-x" aria-hidden="true">✕</span><span>Often sounds robotic or overly formal</span></li>
@@ -372,6 +411,8 @@
           </div>
         </div>
       </section>
+
+
 
       <section class="waitlist-section section-pad" id="waitlist" aria-labelledby="waitlist-title">
         <div class="env-stage" id="env-stage" data-open="false">
@@ -496,6 +537,7 @@
               <ul class="fgf-list">
                 <li><a class="fgf-link" href="#features">Features</a></li>
                 <li><a class="fgf-link" href="#how-it-works">How it works</a></li>
+                <li><a class="fgf-link" href="#keyboard-styles">Keyboard styles</a></li>
                 <li><a class="fgf-link" href="#comparison">Compare</a></li>
                 <li><a class="fgf-link" href="#faq">FAQ</a></li>
               </ul>

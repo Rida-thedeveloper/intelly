@@ -116,7 +116,7 @@ const appScenes = [
     tagline: "Chat. Share. Connect.",
     iconSvg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.54 15.2L2 22l4.94-1.38A10 10 0 1 0 12 2Zm5.23 14.12c-.22.62-1.27 1.18-1.76 1.25-.45.07-1.02.1-1.65-.1-.38-.12-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.49-3.98-.13-.18-1.07-1.43-1.07-2.72 0-1.3.68-1.94.92-2.2.24-.27.53-.33.7-.33h.5c.16 0 .38-.06.6.46.22.53.75 1.83.82 1.96.07.14.11.3.02.48-.09.18-.13.29-.26.45-.13.15-.28.34-.4.46-.13.13-.27.27-.11.53.15.27.68 1.12 1.46 1.82 1 .9 1.85 1.18 2.12 1.31.26.13.42.11.57-.07.16-.18.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.53.72 1.79.85.27.13.44.2.5.31.07.11.07.64-.15 1.26Z"/></svg>',
     interfaceLabel: "WhatsApp chat preview",
-    owl: "/assets/owl-whatsapp.png",
+    owl: "/assets/owl-whatsapp.png?v=original",
     owlAlt: "Intelly’s WhatsApp-green owl holding a WhatsApp phone",
     tabBg: "#ddf4e8",
     draftSelector: ".whatsapp-compose .compose-draft",
@@ -278,12 +278,25 @@ function stopSceneCycle() {
   sceneTimer = 0;
 }
 
+let warmedSceneOwl = "";
+function warmNextSceneOwl() {
+  const nextScene = appScenes[(activeSceneIndex + 1) % appScenes.length];
+  if (!nextScene || warmedSceneOwl === nextScene.id) return;
+  warmedSceneOwl = nextScene.id;
+  const image = new Image();
+  image.decoding = "async";
+  image.src = nextScene.owl;
+}
+
 function startSceneCycle() {
   stopSceneCycle();
   if (scenePaused || sceneMotionPreference.matches || document.visibilityState !== "visible" || sceneControls?.contains(document.activeElement)) return;
+  warmNextSceneOwl();
   sceneTimer = window.setInterval(() => {
     const next = appScenes[(activeSceneIndex + 1) % appScenes.length];
     selectAppScene(next.id);
+    warmedSceneOwl = "";
+    warmNextSceneOwl();
   }, 4000);
 }
 
@@ -847,10 +860,17 @@ if (fgfRoot && fgfArt && fgfImg) {
     });
   };
   const moveOwl = (event) => {
-    if (event.pointerType !== "mouse" || reduceMotion.matches) return;
+    if (reduceMotion.matches || !["mouse", "touch", "pen"].includes(event.pointerType)) return;
     const rect = fgfRoot.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > window.innerHeight) return;
     lookAt(event.clientX, event.clientY);
+  };
+  const moveTouchOwl = (event) => {
+    if (reduceMotion.matches) return;
+    const rect = fgfRoot.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+    const touch = event.touches?.[0];
+    if (touch) lookAt(touch.clientX, touch.clientY);
   };
   let reactionTimer = 0;
   const react = () => {
@@ -859,7 +879,11 @@ if (fgfRoot && fgfArt && fgfImg) {
     reactionTimer = window.setTimeout(() => delete fgfArt.dataset.reacting, 760);
   };
   fgfRoot.addEventListener("pointermove", moveOwl, { passive: true });
-  fgfRoot.addEventListener("pointerleave", resetGaze, { passive: true });
+  fgfRoot.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") resetGaze();
+  }, { passive: true });
+  fgfRoot.addEventListener("touchstart", moveTouchOwl, { passive: true });
+  fgfRoot.addEventListener("touchmove", moveTouchOwl, { passive: true });
   fgfArt.addEventListener("pointerdown", (event) => {
     if (event.pointerType !== "mouse") lookAt(event.clientX, event.clientY);
   }, { passive: true });
@@ -1235,6 +1259,27 @@ if (viPill && viTimer) {
       viTimer.textContent = "00:00";
       if (howDraft && originalDraft) howDraft.textContent = originalDraft;
     }
+  });
+}
+
+const keyboardPlayground = document.querySelector(".keyboard-playground");
+if (keyboardPlayground) {
+  const themeNames = { lavender: "Lavender", ocean: "Ocean", mint: "Mint", midnight: "Midnight", classic: "Classic" };
+  const themeStatus = keyboardPlayground.querySelector(".keyboard-theme-status");
+  const themeButtons = [...keyboardPlayground.querySelectorAll("[data-kb-theme]")];
+
+  themeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const theme = button.dataset.kbTheme;
+      if (!themeNames[theme]) return;
+      keyboardPlayground.dataset.keyboardTheme = theme;
+      themeButtons.forEach((option) => {
+        const selected = option === button;
+        option.classList.toggle("is-selected", selected);
+        option.setAttribute("aria-pressed", String(selected));
+      });
+      if (themeStatus) themeStatus.textContent = `${themeNames[theme]} theme selected`;
+    });
   });
 }
 
