@@ -343,6 +343,9 @@ p { text-wrap: pretty; }
 .rewritten-text { max-width: 490px; margin: 18px 0; color: var(--ink); font-size: clamp(1.18rem, 2.1vw, 1.68rem); line-height: 1.5; letter-spacing: -.03em; }
 .rewritten-text.is-changing { animation: text-change 260ms var(--ease-out) both; }
 @keyframes text-change { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.demo-output.is-magic { outline: 1px solid rgba(121, 72, 213, .25); box-shadow: 0 0 26px rgba(121, 72, 213, .13), var(--shadow-soft); }
+.demo-output.is-magic::after { content: "✦"; position: absolute; top: 68px; right: 26px; color: #9363e8; font-size: 1.1rem; pointer-events: none; animation: rewrite-spark 820ms var(--ease-out) both; }
+@keyframes rewrite-spark { 0% { opacity: 0; transform: translateY(8px) scale(.55) rotate(-24deg); } 35% { opacity: 1; transform: translateY(-3px) scale(1.08) rotate(8deg); } 100% { opacity: 0; transform: translateY(-16px) scale(.88) rotate(24deg); } }
 .output-bottom { padding-top: 13px; border-top: 1px solid #f0edf3; color: #8b8591; font-size: .64rem; }
 .output-done { display: inline-flex; align-items: center; gap: 5px; color: #51846b; }
 .output-done span { font-size: .8rem; }
@@ -1091,6 +1094,214 @@ html[data-theme="dark"] .faq-owl { background: #261c3d; border-color: #3d2d61; }
 html[data-theme="dark"] .faq-plus { background: #2b2044; }
 html[data-theme="dark"] .faq-plus::before, html[data-theme="dark"] .faq-plus::after { background: #d4baff; }
 html[data-theme="dark"] .faq-answer p, html[data-theme="dark"] .steps-list p { color: #c3b8db; }
+
+/* Dark theme readability: keep controls and the envelope distinct from the page. */
+html[data-theme="dark"] .keyboard-playground {
+  background: linear-gradient(135deg, #211834 0%, #191226 100%);
+  border-color: rgba(212, 186, 255, .2);
+  box-shadow: 0 18px 54px rgba(5, 2, 12, .34);
+}
+html[data-theme="dark"] .keyboard-playground-eyebrow { color: #c9aaff; }
+html[data-theme="dark"] .keyboard-theme-option {
+  background: #181226;
+  border-color: #493764;
+  color: #e7def5;
+}
+html[data-theme="dark"] .keyboard-theme-option.is-selected {
+  background: #39265b;
+  border-color: #b28af6;
+  color: #fff;
+}
+html[data-theme="dark"] .keyboard-theme-option > span { box-shadow: 0 0 0 2px #302343; }
+html[data-theme="dark"] .keyboard-theme-status { color: #d2c5e8; }
+html[data-theme="dark"] .demo-controls {
+  background: linear-gradient(145deg, #302443, #281e3b) !important;
+  border: 1px solid rgba(218, 194, 255, .22);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .035);
+}
+html[data-theme="dark"] .demo-controls .control-label { color: #f1eaff !important; }
+html[data-theme="dark"] .demo-controls .tone-button {
+  background: #403252 !important;
+  border-color: rgba(225, 208, 255, .28);
+  color: #f5efff !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html[data-theme="dark"] .demo-controls .tone-button:hover {
+  background: #52406f !important;
+  border-color: #b696ec;
+  color: #fff;
+}
+html[data-theme="dark"] .demo-controls .tone-button[aria-pressed="true"] {
+  background: #7044bd !important;
+  border-color: #c9a9ff;
+  color: #fff;
+  box-shadow: 0 5px 16px rgba(113, 68, 189, .3);
+}
+html[data-theme="dark"] .demo-output.is-magic {
+  border-color: rgba(201, 169, 255, .46);
+  box-shadow: 0 0 0 1px rgba(201, 169, 255, .12), 0 0 30px rgba(147, 99, 232, .18), var(--shadow-soft);
+}
+html[data-theme="dark"] .demo-output.is-magic::after {
+  content: "✦";
+  position: absolute;
+  top: 68px;
+  right: 26px;
+  color: #d5baff;
+  font-size: 1.1rem;
+  pointer-events: none;
+  animation: rewrite-spark 820ms var(--ease-out) both;
+}
+html[data-theme="dark"] .rewritten-text.is-changing { animation: text-change 460ms var(--ease-out) both; }
+@keyframes rewrite-spark {
+  0% { opacity: 0; transform: translateY(8px) scale(.55) rotate(-24deg); }
+  35% { opacity: 1; transform: translateY(-3px) scale(1.08) rotate(8deg); }
+  100% { opacity: 0; transform: translateY(-16px) scale(.88) rotate(24deg); }
+}
+
+/* Lift the envelope above the dark page with a readable lavender finish. */
+html[data-theme="dark"] .env-back {
+  background: linear-gradient(135deg, #b6a0d5, #9177b6);
+  border: 1px solid rgba(239, 226, 255, .56);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .48), 0 16px 36px rgba(5, 2, 12, .3);
+}
+html[data-theme="dark"] .env-liner {
+  background: repeating-linear-gradient(90deg, transparent 0 4px, rgba(88, 59, 125, .045) 4px 5px),
+    linear-gradient(160deg, #cbbbe4, #b8a4d8);
+  box-shadow: inset 0 5px 10px rgba(54, 35, 82, .13);
+}
+html[data-theme="dark"] .env-flap-front {
+  background: linear-gradient(165deg, #d6c8eb 0%, #c3b0e0 62%, #a991ce 100%);
+  border-top-color: rgba(255, 255, 255, .74);
+}
+html[data-theme="dark"] .env-flap-inside {
+  background: linear-gradient(180deg, #9c84bc 0%, #c3b0e0 80%);
+  box-shadow: inset 0 4px 10px rgba(54, 35, 82, .18);
+}
+html[data-theme="dark"] .env-left { background: linear-gradient(100deg, #bba7d9, #9d85c2); }
+html[data-theme="dark"] .env-right { background: linear-gradient(260deg, #c6b5e2, #a38bc9); }
+html[data-theme="dark"] .env-pocket {
+  background: linear-gradient(165deg, #d1c2e8 0%, #bba6db 72%, #9b82c1 100%);
+  box-shadow: inset 0 -2px 5px rgba(54, 35, 82, .14);
+}
+html[data-theme="dark"] .env-seal {
+  background: rgba(47, 31, 70, .92);
+  border-color: rgba(255, 255, 255, .58);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(54, 35, 82, .22);
+}
+html[data-theme="dark"] .env-seal span { color: #c9aaff; }
+html[data-theme="dark"] .env-imprint { color: #49365f; }
+html[data-theme="dark"] .env-ribbon-v,
+html[data-theme="dark"] .env-ribbon-h {
+  background: linear-gradient(90deg, #6331c1, #8050d1 48%, #6331c1);
+  box-shadow: 0 4px 14px rgba(54, 35, 82, .3);
+}
+html[data-theme="dark"] .env-ribbon-h { background: linear-gradient(180deg, #6331c1, #8050d1 48%, #6331c1); }
+
+html[data-theme="dark"] .success-panel p { color: #d0c5df; }
+html[data-theme="dark"] .field-error { color: #ff9eaa; }
+html[data-theme="dark"] .form-status { color: #ffb0ba; }
+html[data-theme="dark"] #waitlist-form input::placeholder { color: #b6a9ca; opacity: 1; }
+html[data-theme="dark"] #waitlist-form input:focus-visible,
+html[data-theme="dark"] .keyboard-theme-option:focus-visible {
+  outline: 3px solid #c7a5ff;
+  outline-offset: 3px;
+}
+
+/* Give the waitlist card and FAQ their own softer, lifted surfaces in dark mode. */
+html[data-theme="dark"] .waitlist-card {
+  background: linear-gradient(145deg, #35294b 0%, #392d50 52%, #302442 100%);
+  border-color: rgba(224, 205, 255, .46);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .09), 0 22px 56px rgba(5, 2, 12, .28);
+}
+html[data-theme="dark"] .waitlist-card::before {
+  background: conic-gradient(from var(--beam-angle, 0deg), transparent 0deg, transparent 255deg, rgba(202, 169, 255, .78) 300deg, rgba(242, 190, 130, .72) 336deg, transparent 360deg);
+}
+html[data-theme="dark"] #waitlist-form input {
+  background: linear-gradient(120deg, #21182f, #261c37);
+  border-color: rgba(211, 188, 255, .32);
+  color: #fbf8ff;
+}
+html[data-theme="dark"] #waitlist-form input:focus {
+  border-color: #b995f4;
+  box-shadow: 0 0 0 3px rgba(185, 149, 244, .17);
+}
+html[data-theme="dark"] .form-heading { color: #fbf8ff; }
+html[data-theme="dark"] #waitlist-form label { color: #f0eafa; }
+html[data-theme="dark"] #waitlist-form label span,
+html[data-theme="dark"] .waitlist-promise,
+html[data-theme="dark"] .privacy-note { color: #c9bddc; }
+html[data-theme="dark"] #waitlist-form input::placeholder { color: #b8aaca; }
+
+html[data-theme="dark"] .faq-section {
+  background: linear-gradient(135deg, #251a37 0%, #302144 48%, #261b39 100%);
+  border-block: 1px solid rgba(213, 187, 255, .24);
+}
+html[data-theme="dark"] .faq-list {
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(65, 47, 91, .68), rgba(49, 36, 70, .68)) padding-box,
+    linear-gradient(125deg, rgba(215, 190, 255, .62), rgba(205, 176, 255, .2) 48%, rgba(244, 194, 142, .34)) border-box;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .055);
+}
+html[data-theme="dark"] .faq-item { border-bottom-color: transparent; }
+html[data-theme="dark"] .faq-item + .faq-item { border-top: 1px solid rgba(215, 195, 248, .24); }
+html[data-theme="dark"] .faq-item summary { color: #f8f4ff; }
+html[data-theme="dark"] .faq-item summary:hover { color: #e1cfff; }
+html[data-theme="dark"] .faq-answer p { color: #d1c6e2; }
+html[data-theme="dark"] .faq-plus {
+  background: linear-gradient(145deg, #4a3567, #39284f);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .08);
+}
+html[data-theme="dark"] .faq-owl {
+  border: 1px solid transparent;
+  background: linear-gradient(145deg, #35284b, #2d203f) padding-box,
+    linear-gradient(145deg, #d2b5ff, #7351a3 60%, #e8bd91) border-box;
+  box-shadow: 0 12px 32px rgba(5, 2, 12, .28), 0 0 28px rgba(159, 115, 222, .12);
+}
+
+/* Make the FAQ read as a distinct, softly lit chapter against the midnight page. */
+html[data-theme="dark"] .faq-section {
+  background:
+    radial-gradient(ellipse at 74% 8%, rgba(157, 111, 215, .2), transparent 54%),
+    linear-gradient(128deg, #302143 0%, #3a2851 48%, #2d2042 100%) !important;
+  border-top: 1px solid rgba(222, 196, 255, .42);
+  border-bottom: 1px solid rgba(222, 196, 255, .3);
+  box-shadow: inset 0 26px 70px rgba(179, 136, 232, .055), inset 0 -26px 70px rgba(179, 136, 232, .045);
+}
+html[data-theme="dark"] .faq-list {
+  border-color: transparent;
+  background:
+    linear-gradient(145deg, rgba(75, 54, 102, .8), rgba(54, 40, 76, .86)) padding-box,
+    linear-gradient(125deg, rgba(223, 198, 255, .76), rgba(202, 168, 245, .32) 54%, rgba(247, 204, 155, .55)) border-box;
+  box-shadow: 0 16px 38px rgba(11, 5, 20, .18), inset 0 1px rgba(255, 255, 255, .08);
+}
+html[data-theme="dark"] .faq-item + .faq-item { border-top-color: rgba(223, 202, 250, .25); }
+
+/* Keep the FAQ gradient clean: no enclosing rails around the list or owl. */
+html[data-theme="dark"] .faq-list {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .faq-item + .faq-item {
+  border: 0;
+}
+html[data-theme="dark"] .faq-owl {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme="dark"] .faq-section {
+  background: #211633 !important;
+  border: 0;
+  box-shadow: none;
+}
 
 @media (max-width: 760px) {
   .theme-cord { top: 70px; right: 10px; }

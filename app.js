@@ -86,28 +86,73 @@ const toneMascots = {
   casual: "/assets/sheet-owl-mug.png",
   polite: "/assets/sheet-owl-greeting.png",
 };
+const toneOutput = rewrittenText?.closest(".demo-output");
+const toneMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const toneOrder = ["professional", "friendly", "casual", "polite"];
+let activeTone = toneButtons.find((button) => button.getAttribute("aria-pressed") === "true")?.dataset.tone || "professional";
+let toneIsVisible = false;
+let toneCycleTimer = 0;
+
+function pauseToneCycle() {
+  window.clearTimeout(toneCycleTimer);
+  toneCycleTimer = 0;
+}
+
+function scheduleToneCycle() {
+  pauseToneCycle();
+  if (toneMotionPreference.matches || !toneIsVisible || document.visibilityState !== "visible") return;
+  toneCycleTimer = window.setTimeout(() => {
+    const currentIndex = toneOrder.indexOf(activeTone);
+    const nextTone = toneOrder[(currentIndex + 1) % toneOrder.length];
+    setTone(nextTone);
+  }, 4400);
+}
+
+function setTone(tone) {
+  const next = rewrites[tone];
+  if (!next || !rewrittenText || !selectedTone) return;
+  activeTone = tone;
+  toneButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.tone === tone));
+  });
+
+  rewrittenText.classList.remove("is-changing");
+  toneOutput?.classList.remove("is-magic");
+  void rewrittenText.offsetWidth;
+  rewrittenText.textContent = next.text;
+  if (!toneMotionPreference.matches) {
+    rewrittenText.classList.add("is-changing");
+    toneOutput?.classList.add("is-magic");
+    window.setTimeout(() => toneOutput?.classList.remove("is-magic"), 850);
+  }
+  selectedTone.textContent = next.label;
+
+  if (toneMascot && toneMascots[tone]) {
+    toneMascot.src = toneMascots[tone];
+    toneMascot.classList.remove("is-changing");
+    void toneMascot.offsetWidth;
+    if (!toneMotionPreference.matches) toneMascot.classList.add("is-changing");
+  }
+  scheduleToneCycle();
+}
 
 toneButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const next = rewrites[button.dataset.tone];
-    if (!next || !rewrittenText || !selectedTone) return;
-
-    toneButtons.forEach((toneButton) => {
-      toneButton.setAttribute("aria-pressed", String(toneButton === button));
-    });
-    rewrittenText.classList.remove("is-changing");
-    void rewrittenText.offsetWidth;
-    rewrittenText.textContent = next.text;
-    rewrittenText.classList.add("is-changing");
-    selectedTone.textContent = next.label;
-    if (toneMascot && toneMascots[button.dataset.tone]) {
-      toneMascot.src = toneMascots[button.dataset.tone];
-      toneMascot.classList.remove("is-changing");
-      void toneMascot.offsetWidth;
-      toneMascot.classList.add("is-changing");
-    }
-  });
+  button.addEventListener("click", () => setTone(button.dataset.tone));
+  button.addEventListener("focus", pauseToneCycle);
+  button.addEventListener("blur", scheduleToneCycle);
 });
+
+const demoSection = document.querySelector("#demo");
+if (demoSection && "IntersectionObserver" in window) {
+  const toneObserver = new IntersectionObserver(([entry]) => {
+    toneIsVisible = entry.isIntersecting;
+    if (toneIsVisible) scheduleToneCycle();
+    else pauseToneCycle();
+  }, { threshold: 0.12 });
+  toneObserver.observe(demoSection);
+}
+document.addEventListener("visibilitychange", scheduleToneCycle);
+toneMotionPreference.addEventListener("change", scheduleToneCycle);
 
 const appScenes = [
   {
