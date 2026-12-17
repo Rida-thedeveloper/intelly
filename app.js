@@ -480,6 +480,116 @@ const staggerContainers = [...document.querySelectorAll("[data-reveal-stagger]")
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(pointer: fine)");
 const parallaxItems = [...document.querySelectorAll("[data-parallax]")];
+const keyboardStory = document.querySelector("[data-keyboard-story]");
+const keyboardPlayground = keyboardStory?.querySelector(".keyboard-playground");
+const keyboardStoryWrap = keyboardPlayground?.querySelector(".live-keyboard-wrap");
+const keyboardThemeButtons = keyboardPlayground ? [...keyboardPlayground.querySelectorAll("[data-kb-theme]")] : [];
+const keyboardStoryThemes = [
+  { name: "lavender", label: "Lavender" },
+  { name: "ocean", label: "Ocean" },
+  { name: "mint", label: "Mint" },
+  { name: "midnight", label: "Midnight" },
+  { name: "classic", label: "Classic" },
+];
+let keyboardManualUntilScroll = false;
+
+function updateKeyboardCaption(text) {
+  const caption = keyboardPlayground?.querySelector(".live-keyboard-caption");
+  const captionText = caption?.querySelector(".live-keyboard-caption-text");
+  if (!caption || !captionText || captionText.textContent === text) return;
+  caption.classList.remove("is-changing");
+  captionText.textContent = text;
+  void caption.offsetWidth;
+  caption.classList.add("is-changing");
+}
+
+function setKeyboardStoryTheme(theme, progress) {
+  if (!keyboardPlayground) return;
+  if (keyboardPlayground.dataset.keyboardTheme !== theme.name) {
+    keyboardPlayground.dataset.keyboardTheme = theme.name;
+    keyboardPlayground.querySelector(".live-keyboard")?.setAttribute("aria-label", `Preview of the Intelly keyboard in the ${theme.label.toLowerCase()} colour`);
+    const themeStatus = keyboardPlayground.querySelector(".keyboard-theme-status");
+    if (themeStatus) themeStatus.textContent = `${theme.label} finish`;
+    keyboardThemeButtons.forEach((button) => {
+      const selected = button.dataset.kbTheme === theme.name;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+  updateKeyboardCaption(progress > 0.12 ? `${theme.label} finish` : "A familiar layout, styled your way.");
+  keyboardPlayground.style.setProperty("--keyboard-story-progress", String(progress));
+}
+
+function clearKeyboardStoryStyles() {
+  if (!keyboardPlayground) return;
+  keyboardPlayground.removeAttribute("data-scroll-active");
+  ["--kb-card-alpha", "--keyboard-story-x", "--keyboard-story-y", "--keyboard-story-tilt", "--keyboard-story-scale", "--keyboard-story-depth", "--keyboard-copy-opacity", "--keyboard-copy-x", "--keyboard-copy-events", "--keyboard-mascot-opacity", "--keyboard-mascot-y", "--keyboard-mascot-scale"].forEach((property) => keyboardPlayground.style.removeProperty(property));
+  const caption = keyboardPlayground.querySelector(".live-keyboard-caption");
+  if (caption) {
+    caption.classList.remove("is-changing");
+    const captionText = caption.querySelector(".live-keyboard-caption-text");
+    if (captionText) captionText.textContent = "A familiar layout, styled your way.";
+  }
+}
+
+function updateKeyboardThemeStory() {
+  if (!keyboardStory || !keyboardPlayground || !keyboardStoryWrap) return;
+  const onMobile = window.matchMedia("(max-width: 760px)").matches;
+  if (onMobile || motionPreference.matches || window.innerHeight <= 560) {
+    clearKeyboardStoryStyles();
+    return;
+  }
+
+  const trackRect = keyboardStory.getBoundingClientRect();
+  if (trackRect.bottom <= 0 || trackRect.top >= window.innerHeight) {
+    clearKeyboardStoryStyles();
+    if (!keyboardManualUntilScroll && trackRect.top >= window.innerHeight) {
+      keyboardPlayground.dataset.keyboardTheme = "lavender";
+      keyboardThemeButtons.forEach((button) => {
+        const selected = button.dataset.kbTheme === "lavender";
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+    return;
+  }
+  if (keyboardManualUntilScroll) return;
+
+  const stickyTop = Number.parseFloat(getComputedStyle(keyboardPlayground).top) || 0;
+  const travel = Math.max(1, keyboardStory.offsetHeight - keyboardPlayground.offsetHeight);
+  const progress = Math.max(0, Math.min(1, (stickyTop - trackRect.top) / travel));
+
+  // Phase 1 (0 -> 0.25): fade out left copy and center + enlarge the keyboard
+  const rawApproach = Math.max(0, Math.min(1, progress / 0.25));
+  const approach = 1 - Math.pow(1 - rawApproach, 3);
+
+  // Phase 2 (0.22 -> 1.00): step cleanly through all 5 exact keyboard finishes (no muddy in-between blends)
+  const colorProgress = Math.max(0, Math.min(1, (progress - 0.22) / 0.78));
+  const themeIndex = Math.min(keyboardStoryThemes.length - 1, Math.floor(colorProgress * keyboardStoryThemes.length));
+  setKeyboardStoryTheme(keyboardStoryThemes[themeIndex], progress);
+
+  const keyboardCenter = keyboardStoryWrap.offsetLeft + keyboardStoryWrap.offsetWidth / 2;
+  const centerDistance = keyboardPlayground.clientWidth / 2 - keyboardCenter;
+  const maxScale = Math.min(1.72, Math.max(1.25, (keyboardPlayground.clientWidth * 0.92) / Math.max(1, keyboardStoryWrap.offsetWidth)));
+  const currentScale = 0.95 + approach * (maxScale - 0.95);
+  keyboardPlayground.style.setProperty("--kb-card-alpha", Math.max(0, 1 - approach * 1.25).toFixed(3));
+  keyboardPlayground.style.setProperty("--keyboard-story-x", `${(centerDistance * approach).toFixed(2)}px`);
+  keyboardPlayground.style.setProperty("--keyboard-story-y", `${(28 * approach).toFixed(2)}px`);
+  keyboardPlayground.style.setProperty("--keyboard-story-tilt", `${(4 * (1 - approach)).toFixed(2)}deg`);
+  keyboardPlayground.style.setProperty("--keyboard-story-scale", currentScale.toFixed(4));
+  keyboardPlayground.style.setProperty("--keyboard-story-depth", approach.toFixed(3));
+
+  const copyOpacity = Math.max(0, 1 - approach * 1.18);
+  keyboardPlayground.style.setProperty("--keyboard-copy-opacity", copyOpacity.toFixed(3));
+  keyboardPlayground.style.setProperty("--keyboard-copy-x", `${(-28 * approach).toFixed(2)}px`);
+  keyboardPlayground.style.setProperty("--keyboard-copy-events", copyOpacity < 0.08 ? "none" : "auto");
+
+  const mascotIn = Math.max(0, Math.min(1, (approach - 0.35) / 0.65));
+  keyboardPlayground.style.setProperty("--keyboard-mascot-opacity", mascotIn.toFixed(3));
+  keyboardPlayground.style.setProperty("--keyboard-mascot-y", `${(16 * (1 - mascotIn)).toFixed(2)}px`);
+  keyboardPlayground.style.setProperty("--keyboard-mascot-scale", (0.85 + mascotIn * 0.15).toFixed(3));
+  keyboardPlayground.setAttribute("data-scroll-active", "true");
+}
 
 staggerContainers.forEach((container) => {
   [...container.children].forEach((child, index) => {
@@ -499,6 +609,7 @@ function computeParallaxTargets() {
   const maxScroll = Math.max(document.documentElement.scrollHeight - viewportHeight, 1);
   scrollProgressTarget = Math.max(0, Math.min(1, window.scrollY / maxScroll));
   siteHeader?.classList.toggle("is-scrolled", window.scrollY > 18);
+  updateKeyboardThemeStory();
 
   parallaxItems.forEach((item) => {
     const state = parallaxState.get(item);
@@ -549,8 +660,15 @@ function scheduleScrollMotion() {
   parallaxFrame = window.requestAnimationFrame(tickScrollMotion);
 }
 
-window.addEventListener("scroll", scheduleScrollMotion, { passive: true });
-window.addEventListener("resize", scheduleScrollMotion, { passive: true });
+window.addEventListener("scroll", () => {
+  keyboardManualUntilScroll = false;
+  updateKeyboardThemeStory();
+  scheduleScrollMotion();
+}, { passive: true });
+window.addEventListener("resize", () => {
+  updateKeyboardThemeStory();
+  scheduleScrollMotion();
+}, { passive: true });
 motionPreference.addEventListener("change", scheduleScrollMotion);
 scheduleScrollMotion();
 
@@ -1266,58 +1384,94 @@ if (dealSection && dealSticky && dealCards.length) {
   wakeDeal();
 }
 
-const viPill = document.querySelector("#vi-pill");
-const viTimer = document.querySelector("#vi-timer");
-const howDraft = document.querySelector(".how-draft");
+const voiceStory = document.querySelector("#voice-story");
+const voiceStoryStatus = document.querySelector("#voice-story-status");
+const voiceStorySource = document.querySelector("#voice-story-source");
+const voiceStoryResult = document.querySelector("#voice-story-result");
+const voiceStoryTimer = document.querySelector("#voice-note-time");
+const voiceStoryReplay = document.querySelector("#voice-story-replay");
 
-if (viPill && viTimer) {
-  let listening = false;
-  let seconds = 0;
-  let viInterval = 0;
-  const originalDraft = howDraft?.textContent || "";
+if (voiceStory && voiceStoryStatus && voiceStorySource && voiceStoryResult) {
+  const sourceLine = "“Hey, I’m running late. I’ll be there in a few minutes.”";
+  const resultLine = "Hi Maya, I’m running a little late, but I’ll be there soon. Thanks for waiting!";
+  const timers = [];
+  let hasAutoPlayed = false;
+  const voiceEndAt = 2800;
+  const rewriteReadyAt = voiceEndAt + 750;
 
-  const formatTime = (s) => {
-    const mins = Math.floor(s / 60);
-    const secs = s % 60;
-    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  const clearVoiceTimers = () => timers.splice(0).forEach((timer) => window.clearTimeout(timer));
+  const scheduleVoiceStep = (callback, delay) => timers.push(window.setTimeout(callback, delay * (motionPreference.matches ? .14 : 1)));
+
+  const finishVoiceStory = () => {
+    voiceStory.classList.remove("is-polishing");
+    voiceStory.classList.add("is-complete");
+    voiceStoryStatus.textContent = "Ready to send";
+    voiceStoryResult.textContent = resultLine;
   };
 
-  viPill.addEventListener("click", () => {
-    listening = !listening;
-    viPill.classList.toggle("is-listening", listening);
-    viPill.setAttribute("aria-pressed", String(listening));
-    window.clearInterval(viInterval);
+  const playVoiceStory = () => {
+    clearVoiceTimers();
+    voiceStory.classList.remove("has-started", "is-transcribed", "is-polishing", "is-complete");
+    voiceStory.classList.add("has-started", "is-listening");
+    voiceStoryStatus.textContent = "Listening to a quick voice note…";
+    voiceStorySource.textContent = "Listening…";
+    voiceStoryResult.textContent = "Your words, made clearer and ready to send.";
+    if (voiceStoryTimer) voiceStoryTimer.textContent = "0:00";
 
-    if (listening) {
-      seconds = 0;
-      viTimer.textContent = "00:00";
-      if (howDraft) howDraft.textContent = "Listening… speak naturally and Intelly will shape your words.";
-      viInterval = window.setInterval(() => {
-        seconds += 1;
-        viTimer.textContent = formatTime(seconds);
-        if (howDraft && seconds === 2) {
-          howDraft.textContent = "“Hey team, I’ll share today’s meeting notes right after lunch!”";
-        }
-      }, 1000);
-    } else {
-      seconds = 0;
-      viTimer.textContent = "00:00";
-      if (howDraft && originalDraft) howDraft.textContent = originalDraft;
-    }
+    scheduleVoiceStep(() => { if (voiceStoryTimer) voiceStoryTimer.textContent = "0:01"; }, 1000);
+    scheduleVoiceStep(() => { if (voiceStoryTimer) voiceStoryTimer.textContent = "0:02"; }, 2000);
+
+    scheduleVoiceStep(() => {
+      voiceStory.classList.remove("is-listening");
+      voiceStory.classList.add("is-transcribed");
+      voiceStoryStatus.textContent = "Voice note captured";
+      voiceStorySource.textContent = sourceLine;
+      if (voiceStoryTimer) voiceStoryTimer.textContent = "0:03";
+    }, voiceEndAt);
+
+    scheduleVoiceStep(() => {
+      voiceStory.classList.add("is-polishing");
+      voiceStoryStatus.textContent = "Intelly is finding the right words…";
+    }, voiceEndAt + 220);
+
+    scheduleVoiceStep(() => {
+      finishVoiceStory();
+    }, rewriteReadyAt);
+  };
+
+  voiceStoryReplay?.addEventListener("click", () => {
+    hasAutoPlayed = true;
+    playVoiceStory();
   });
+
+  if ("IntersectionObserver" in window) {
+    const voiceObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (hasAutoPlayed) return;
+      hasAutoPlayed = true;
+      playVoiceStory();
+    }, { threshold: .22, rootMargin: "0px 0px -8% 0px" });
+    voiceObserver.observe(voiceStory);
+  } else {
+    hasAutoPlayed = true;
+    playVoiceStory();
+  }
 }
 
-const keyboardPlayground = document.querySelector(".keyboard-playground");
 if (keyboardPlayground) {
   const themeNames = { lavender: "Lavender", ocean: "Ocean", mint: "Mint", midnight: "Midnight", classic: "Classic" };
   const themeStatus = keyboardPlayground.querySelector(".keyboard-theme-status");
-  const themeButtons = [...keyboardPlayground.querySelectorAll("[data-kb-theme]")];
+  const themeButtons = keyboardThemeButtons;
 
   themeButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const theme = button.dataset.kbTheme;
       if (!themeNames[theme]) return;
+      keyboardManualUntilScroll = true;
+      clearKeyboardStoryStyles();
       keyboardPlayground.dataset.keyboardTheme = theme;
+      updateKeyboardCaption(`${themeNames[theme]} finish`);
       themeButtons.forEach((option) => {
         const selected = option === button;
         option.classList.toggle("is-selected", selected);

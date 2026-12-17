@@ -14,8 +14,9 @@
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" as="image" href="/assets/owl-whatsapp.png?v=original" fetchpriority="high" />
     <link rel="preload" as="image" href="/assets/sheet-owl-celebrate.png" fetchpriority="high" />
-    <link rel="stylesheet" href="/styles.css?v=60" />
-    <script src="/app.js?v=36" defer></script>
+    <link rel="preload" as="image" href="/assets/owl-neutral.png" />
+    <link rel="stylesheet" href="/styles.css?v=88" />
+    <script src="/app.js?v=50" defer></script>
   </head>
   <body>
     <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
@@ -165,28 +166,11 @@
         <div class="hero-bottom wrap"><span>Words come easily.</span><span>Especially the right ones.</span></div>
       </section>
 
-      <section class="intro-section section-pad" aria-labelledby="intro-title">
-        <div class="wrap intro-grid">
-          <div class="intro-copy" data-reveal>
-            <div class="section-kicker"><span>01</span><span>Writing, wherever life happens</span></div>
-            <h2 id="intro-title">A better way to say what you mean.</h2>
-            <p>Intelly is a smart writing keyboard for the conversations, notes, captions, and emails that make up your day. Keep your flow. Find the words. Send with confidence.</p>
-            <a class="inline-link" href="#how-it-works">See how Intelly works <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="intro-visual" data-reveal="scale">
-            <div class="visual-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="intro-paper" data-parallax="-14"><span class="paper-label">A note to yourself</span><p>Need to follow up with the team about <span>the new idea…</span></p><div class="paper-underline"></div></div>
-            <img class="intro-owl" src="/assets/sheet-owl-laptop.png" width="388" height="335" loading="lazy" alt="" data-parallax="18" />
-            <div class="paper-side-note"><span class="sparkle" aria-hidden="true">✦</span><span>Start with a thought. <strong>Intelly helps from there.</strong></span></div>
-          </div>
-        </div>
-      </section>
-
       <section class="demo-section section-pad" id="demo" aria-labelledby="demo-title">
         <div class="wrap">
           <div class="demo-heading" data-reveal>
             <div class="demo-heading-main">
-              <div class="section-kicker"><span>02</span><span>One thought, your way</span></div>
+              <div class="section-kicker"><span>01</span><span>One thought, your way</span></div>
               <h2 id="demo-title">Same thought.<br /><span>Better expression.</span></h2>
             </div>
             <p>Pick a tone and see how one small rewrite can change the feeling of a message.</p>
@@ -222,7 +206,7 @@
           <div class="deal-bloom" aria-hidden="true"></div>
           <div class="deal-light" id="deal-light" aria-hidden="true"></div>
           <div class="deal-intro" aria-hidden="true">
-            <div class="section-kicker"><span>03</span><span>Made for the way you write</span></div>
+            <div class="section-kicker"><span>02</span><span>Made for the way you write</span></div>
             <h2 id="features-title">Everything you need<br />to say it better.</h2>
             <p>Scroll to explore what you can do.</p>
           </div>
@@ -293,7 +277,7 @@
       <section class="how-section section-pad" id="how-it-works" aria-labelledby="how-title">
         <div class="wrap how-layout">
           <div class="how-content" data-reveal>
-            <div class="section-kicker"><span>04</span><span>Simple from the start</span></div>
+            <div class="section-kicker"><span>03</span><span>Simple from the start</span></div>
             <h2 id="how-title">Your keyboard.<br />A little smarter.</h2>
             <p class="how-intro">A familiar keyboard, with a thoughtful writing assistant built in.</p>
             <ol class="steps-list" data-reveal-stagger>
@@ -301,20 +285,6 @@
               <li><span class="step-number">02</span><div><h3>Type naturally</h3><p>Write a message, email, caption, or anything you want.</p></div></li>
               <li><span class="step-number">03</span><div><h3>Let Intelly improve it</h3><p>Choose a writing action and get better wording in seconds.</p></div></li>
             </ol>
-            <div class="voice-demo-bar" data-reveal>
-              <button type="button" class="vi-pill" id="vi-pill" aria-pressed="false" aria-label="Toggle voice input demo">
-                <span class="vi-icon" aria-hidden="true">
-                  <svg class="vi-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-                  <span class="vi-stop"></span>
-                </span>
-                <span class="vi-label" id="vi-label">Try Voice Input</span>
-                <span class="vi-active-area" id="vi-active-area" aria-hidden="true">
-                  <span class="vi-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <span class="vi-timer" id="vi-timer">00:00</span>
-                </span>
-              </button>
-              <span class="voice-demo-hint">Tap mic to test live voice-to-text</span>
-            </div>
           </div>
           <div class="how-visual" aria-label="The Intelly keyboard is ready to help you write" data-reveal="scale">
             <div class="how-circle how-circle-back" aria-hidden="true" data-parallax="-30"></div>
@@ -328,18 +298,48 @@
             <div class="how-caption" data-parallax="-16"><span class="caption-stars" aria-hidden="true">✦</span><span>Right at home<br />in your keyboard.</span></div>
           </div>
         </div>
+        <div class="wrap">
+          <div class="voice-story" id="voice-story" data-voice-story aria-label="Automatic voice writing preview">
+            <div class="voice-story-head">
+              <div class="voice-story-state"><span class="voice-story-live" aria-hidden="true"></span><span id="voice-story-status" role="status" aria-live="polite">Voice preview starts when you arrive</span></div>
+              <button class="voice-story-replay" id="voice-story-replay" type="button" aria-label="Replay the voice preview">Replay <span aria-hidden="true">↻</span></button>
+            </div>
+            <div class="voice-story-flow">
+              <div class="voice-story-step voice-story-heard">
+                <div class="voice-mic-preview" aria-hidden="true">
+                  <span class="voice-mic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span>
+                  <span class="voice-note-meta"><span class="voice-story-label">VOICE NOTE</span><span class="voice-mic-caption">Listening to your words</span></span>
+                  <span class="voice-note-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <time class="voice-note-time" id="voice-note-time">0:00</time>
+                </div>
+                <div class="voice-story-transcript">
+                  <span class="voice-story-label">YOU SAID</span>
+                  <p id="voice-story-source">Waiting for your voice…</p>
+                  <div class="voice-story-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <span class="voice-story-arrow" aria-hidden="true">→</span>
+              <div class="voice-story-step voice-story-result">
+                <span class="voice-story-label"><span aria-hidden="true">✦</span> INTELLY WROTE</span>
+                <p id="voice-story-result">Intelly will polish your words here.</p>
+              </div>
+            </div>
+            <span class="voice-story-note">A short product preview — no microphone recording.</span>
+          </div>
+        </div>
       </section>
 
       <section class="keyboard-themes-section section-pad" id="keyboard-styles" aria-labelledby="keyboard-styles-title">
         <div class="wrap">
           <div class="keyboard-themes-heading" data-reveal>
-            <div class="section-kicker"><span>05</span><span>Made to feel like yours</span></div>
+            <div class="section-kicker"><span>04</span><span>Made to feel like yours</span></div>
             <div class="keyboard-themes-heading-row">
               <h2 id="keyboard-styles-title">A little colour.<br />A lot of you.</h2>
-              <p>Explore Intelly’s keyboard looks: soft colour, rich purple, and a clean pearl finish.</p>
+              <p>Scroll to bring the keyboard closer, then keep scrolling to watch its colour flow through every finish.</p>
             </div>
           </div>
-          <div class="keyboard-playground" data-reveal data-keyboard-theme="lavender">
+          <div class="keyboard-theme-track" data-keyboard-story>
+            <div class="keyboard-playground" data-keyboard-theme="lavender">
             <div class="keyboard-playground-copy">
               <span class="keyboard-playground-eyebrow">TRY A THEME</span>
               <h3>One keyboard.<br />Your colour.</h3>
@@ -351,9 +351,10 @@
                 <button type="button" class="keyboard-theme-option" data-kb-theme="midnight" aria-pressed="false"><span></span>Midnight</button>
                 <button type="button" class="keyboard-theme-option" data-kb-theme="classic" aria-pressed="false"><span></span>Classic</button>
               </div>
-              <p class="keyboard-theme-status" aria-live="polite">Lavender theme selected</p>
+              <p class="keyboard-theme-status">Scroll to preview the finishes</p>
             </div>
             <div class="live-keyboard-wrap">
+              <img class="keyboard-story-mascot" src="/assets/owl-neutral.png" width="539" height="501" loading="lazy" decoding="async" alt="" aria-hidden="true" />
               <div class="live-keyboard" role="img" aria-label="Preview of the Intelly keyboard in the selected colour">
                 <div class="live-keyboard-toolbar"><span><b aria-hidden="true">✦</b> Write better with Intelly...</span><span class="live-keyboard-tools" aria-hidden="true"><i>✧</i><i>☷</i><i>⚙</i></span></div>
                 <div class="live-keyboard-keys" aria-hidden="true">
@@ -363,7 +364,8 @@
                   <div class="live-key-row live-key-bottom"><span class="live-key-action">123</span><span>☻</span><span class="live-key-space">intelly.</span><span>♩</span><span class="live-key-enter">↵</span></div>
                 </div>
               </div>
-              <span class="live-keyboard-caption">A familiar layout, styled your way.</span>
+              <span class="live-keyboard-caption" aria-live="polite" aria-atomic="true"><span class="live-keyboard-caption-text">A familiar layout, styled your way.</span><svg class="caption-underline" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M 0,10 Q 75,0 150,10 Q 225,20 300,10" pathLength="1" /></svg></span>
+            </div>
             </div>
           </div>
         </div>
@@ -380,14 +382,14 @@
               <div class="cmp-grid">
                 <div class="cmp-other">
                   <p class="cmp-col-title cmp-brand-title"><img class="grammarly-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAMkSURBVHhe7ZpBbuMwDADZ3Y94gfzDbk/+Ru897AsSOC/oofd+I6fG/oeB+iNFeuiydRhKFGVJzgYcwCigOpY8oiRKyd3pdDqB4eQXLTDOMUECJkjABAmYIAETJGCCBEyQgAkSMEECJkjABAmYIAETJGCCBEyQgAkSuLuWE8VhGgEAoDseLsoAAOpqc/Z3d99+/y8nqwsaphG64+FMRijb5ktSTlmrCeqOB9j3P9GylG3TZhFVXNAwjfDw+kKLk7BtWmj+bL6HYQqKCkodNS5SRlMxQQ+vL1HzTCypJBURpJVDVyxkmEbVc1JIyi4oVE5dbWB3315I4dAM1aWSsgoKeRGNGAqmB1IHvD0+RT0fcgoKkbO0d5GQumIlZRP0e/eXFp3hk4MR0b+fR4brfggYynW1gbfHJ1oskkWQ1KMuOSFZdV195Tn081KHQGQUZRHkaywnJ0QMZf4cqUOQmChKvpufbzYpXM93x4M4PDj2/c/nQuRARJoAOQT5GkDDW/NyHEPGbQtSTBA3tHzRlgttnUkFaSrXzjmp0A6zpIJ80OjRNHJNkgpyvTSde8Bz77WRdJl3rUZ0eV06ueK5j4RrGHPzoYtVIohmyBrmezfpcuFqJ0dSQSXwvXgOigiiPRYyPDg0QwOYehGN5CKCUoFzl+vKQRFBtCc1PTgHcxjuykURQZBQkgv6PF/SqhnixQTRBmvmkhA0z6MyfRQTxEWQpqE+8BvWOa5NMHevj2KCgImimAMsCrey0XqWUFTQvr/MbDHpi4GTMwhHKPR+iaKCgOnd+t82RBP6+BnuZX3LvaYOJOlezHfUOofreQT3TzTSgGwzOFx7QeSje6ZFIqsIAkHSnGEanULmSHJC66OsJghmK1lMw5Eh4GQAh2QMqwpCYnp3UHwTEjO0kKsQhGBEuX7jM0wj9O+67cXSVOKqBHHU1SZYBiUmMilXLyiWpZGDFM+DcoMTcgo5cGuCtk2bVA7ciqBt08JH97x4vuH4b+cgKatORVJBUsIWC0rAg67cUuYkFXSL3MQclBMTJGCCBEyQgAkSMEECJkjABAmYIAETJPAJFfcJpTOEY/wAAAAASUVORK5CYII=" width="40" height="40" alt="" aria-hidden="true" /><span>Grammarly</span></p>
+                  <p class="cmp-col-description">Focused on improving your writing.</p>
                   <div class="cmp-sep" aria-hidden="true"></div>
                   <ul class="cmp-list" data-reveal-stagger>
-                    <li><span class="cmp-icon cmp-icon-x" aria-hidden="true">✕</span><span>Often sounds robotic or overly formal</span></li>
-                    <li><span class="cmp-icon cmp-icon-x" aria-hidden="true">✕</span><span>Replaces your natural voice with templates</span></li>
-                    <li><span class="cmp-icon cmp-icon-x" aria-hidden="true">✕</span><span>Cluttered popups and distractions while typing</span></li>
-                    <li><span class="cmp-icon cmp-icon-x" aria-hidden="true">✕</span><span>Limited quick tone shifting on mobile</span></li>
-                    <li><span class="cmp-icon cmp-icon-x" aria-hidden="true">✕</span><span>Feels like a checker, not a writing partner</span></li>
-                    <li><span class="cmp-icon cmp-icon-x" aria-hidden="true">✕</span><span>Built around documents, not fast chats</span></li>
+                    <li><span class="cmp-icon cmp-icon-neutral" aria-hidden="true">•</span><span>Fix grammar and spelling mistakes.</span></li>
+                    <li><span class="cmp-icon cmp-icon-neutral" aria-hidden="true">•</span><span>Rewrite and improve sentences.</span></li>
+                    <li><span class="cmp-icon cmp-icon-neutral" aria-hidden="true">•</span><span>Adjust your writing tone.</span></li>
+                    <li><span class="cmp-icon cmp-icon-neutral" aria-hidden="true">•</span><span>Get AI writing suggestions.</span></li>
+                    <li><span class="cmp-icon cmp-icon-neutral" aria-hidden="true">•</span><span>Improve emails, documents and messages.</span></li>
                   </ul>
                 </div>
                 <div class="cmp-our">
@@ -396,14 +398,14 @@
                     <img src="/assets/sheet-owl-wings.png" width="403" height="336" loading="lazy" alt="" />
                     <p class="cmp-col-title">intelly<span>.</span></p>
                   </div>
+                  <p class="cmp-col-description">The Intelly experience</p>
                   <div class="cmp-sep cmp-sep-dark" aria-hidden="true"></div>
                   <ul class="cmp-list" data-reveal-stagger>
-                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Rewrites that still sound unmistakably like you</span></li>
-                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>One-tap tones: Professional, Friendly, Casual &amp; Polite</span></li>
-                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Clean, calm keyboard built for everyday flow</span></li>
-                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Made for WhatsApp, Gmail, Instagram &amp; LinkedIn</span></li>
-                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Smart replies, translation &amp; voice-to-text built in</span></li>
-                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Say what you mean without overthinking</span></li>
+                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Think in Urdu or Roman Urdu. Get polished English.</span></li>
+                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Speak your thoughts and get ready-to-send messages with smart replies for everyday conversations.</span></li>
+                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Turn rough ideas into beautiful words.</span></li>
+                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Switch between Professional, Friendly, Casual and Polite.</span></li>
+                    <li><span class="cmp-icon cmp-icon-check" aria-hidden="true">✓</span><span>Use your AI writing assistant right from your keyboard.</span></li>
                   </ul>
                 </div>
               </div>
@@ -419,7 +421,7 @@
           <div class="env-viewport">
             <div class="wrap waitlist-wrap">
               <div class="waitlist-copy" data-reveal>
-                <div class="section-kicker"><span>06</span><span>A new way to write is on its way</span></div>
+                <div class="section-kicker"><span>05</span><span>A new way to write is on its way</span></div>
                 <h2 id="waitlist-title">Be among the first<br />to say it better.</h2>
                 <p>Intelly is getting ready to transform the way you write. Unwrap your invite below and join the waitlist.</p>
                 <div class="waitlist-promise"><span aria-hidden="true">✦</span>Thoughtful updates. No noise.</div>
@@ -494,14 +496,14 @@
 
       <section class="faq-section section-pad" id="faq" aria-labelledby="faq-title">
         <div class="wrap faq-layout">
-          <div class="faq-heading" data-reveal><div class="section-kicker"><span>07</span><span>A few good questions</span></div><h2 id="faq-title">Curious?<br />Let’s clear that up.</h2><p>Intelly is still taking shape. Here’s what we can tell you today.</p><div class="faq-owl" data-parallax="24"><img src="/assets/sheet-owl-curious.png" width="320" height="330" loading="lazy" alt="Intelly’s curious owl thinking through a question" /></div></div>
+          <div class="faq-heading" data-reveal><div class="section-kicker"><span>06</span><span>A few good questions</span></div><h2 id="faq-title">Curious?<br />Let’s clear that up.</h2><p>Intelly is still taking shape. Here’s what we can tell you today.</p><div class="faq-owl" data-parallax="24"><img src="/assets/sheet-owl-curious.png" width="320" height="330" loading="lazy" alt="Intelly’s curious owl thinking through a question" /></div></div>
           <div class="faq-list" data-reveal-stagger>
             <details class="faq-item"><summary>What is Intelly?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Intelly is an AI-powered writing keyboard in development for Android. It is designed to help you rewrite, adjust tone, check grammar, and find a clearer way to express what you mean.</p></div></details>
             <details class="faq-item"><summary>Is Intelly an app or a keyboard?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>It is a smart keyboard for your phone, with writing tools designed to be available wherever you type. The product is still being built.</p></div></details>
-            <details class="faq-item"><summary>Which devices will support Intelly?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Intelly is being designed for Android phones. Specific Android versions and device requirements have not been finalized yet.</p></div></details>
-            <details class="faq-item"><summary>Which languages will Intelly support?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Language availability is still being planned. Join the waitlist and we’ll share confirmed details as they become available.</p></div></details>
-            <details class="faq-item"><summary>Will Intelly be free?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Pricing has not been announced. We’ll share the plan before launch so you can decide whether it is right for you.</p></div></details>
-            <details class="faq-item"><summary>When will Intelly launch?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>We do not have a confirmed launch date to share yet. The waitlist is the best way to hear when that changes.</p></div></details>
+            <details class="faq-item"><summary>Which devices will support Intelly?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Intelly supports Android phones.</p></div></details>
+            <details class="faq-item"><summary>Which languages will Intelly support?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>We’re planning support for English, Urdu, Roman Urdu, and additional languages.</p></div></details>
+            <details class="faq-item"><summary>Will Intelly be free?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Yes. Intelly will be free to use.</p></div></details>
+            <details class="faq-item"><summary>When will Intelly launch?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Intelly is coming soon. Join the waitlist and we’ll let you know as soon as it’s ready.</p></div></details>
             <details class="faq-item"><summary>How can I get early access?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Join the waitlist with your email address. We’ll contact you when early access details are ready.</p></div></details>
           </div>
         </div>
@@ -559,8 +561,8 @@
             <div class="fgf-col">
               <h3 class="fgf-head">Connect</h3>
               <ul class="fgf-list">
-                <li><span class="fgf-muted">Instagram · soon</span></li>
-                <li><span class="fgf-muted">LinkedIn · soon</span></li>
+                <li><span class="fgf-social-placeholder"><svg class="fgf-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>Instagram</span><small class="fgf-social-status">Coming soon</small></span></li>
+                <li><span class="fgf-social-placeholder"><svg class="fgf-social-icon fgf-linkedin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10.17H5.67V18h2.67v-7.83ZM7 5.89a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1Zm11.33 8.18c0-2.66-1.42-4.1-3.32-4.1-1.53 0-2.22.84-2.6 1.43v-1.23H9.75c.03.8 0 7.83 0 7.83h2.66v-4.37c0-.23.02-.47.09-.64.19-.47.62-.95 1.34-.95.95 0 1.33.72 1.33 1.78V18h2.67v-3.93Z"/></svg><span>LinkedIn</span><small class="fgf-social-status">Coming soon</small></span></li>
               </ul>
             </div>
             <div class="fgf-col">

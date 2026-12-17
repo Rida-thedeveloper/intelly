@@ -28,6 +28,7 @@ const publicFiles = new Set([
   "/assets/owl-cool.png",
   "/assets/sheet-owl-greeting.png",
   "/assets/owl-footer-eyes.png",
+  "/assets/owl-keyboard-peek.png",
   "/assets/sheet-owl-wink.png",
   "/assets/sheet-owl-reading.png",
   "/assets/sheet-owl-cool.png",
